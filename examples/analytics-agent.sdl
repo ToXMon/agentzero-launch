@@ -1,0 +1,58 @@
+version: '2.0'
+services:
+  agent-zero:
+    image: agent0ai/agent-zero:v0.9.7
+    command:
+    - /app/start
+    - --config
+    - /.agent-zero/config.json
+    expose:
+    - port: 8000
+      as: 80
+      to:
+        global: true
+    env:
+    - AGENT_ID=analytics-agent
+    - AGENT_TYPE=data_analyzer
+    - CAPABILITIES=api_integration
+    - LOG_LEVEL=info
+    resources:
+      cpu:
+        units: 2.0
+      memory:
+        size: 4Gi
+      storage:
+        size: 20Gi
+    params:
+      health:
+        test:
+          exec:
+            command:
+            - pgrep
+            - -f
+            - agent-zero
+        interval: 60s
+        timeout: 10s
+        failure_threshold: 3
+        success_threshold: 1
+profiles:
+  compute:
+    agent-zero-profile:
+      resources:
+        cpu:
+          units: 2.0
+        memory:
+          size: 4Gi
+        storage:
+          size: 20Gi
+  placement:
+    akash:
+      pricing:
+        agent-zero-profile:
+          denom: uakt
+          amount: 6000
+deployment:
+  agent-zero:
+    akash:
+      profile: agent-zero-profile
+      count: 1

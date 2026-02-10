@@ -33,7 +33,7 @@ class Settings(BaseSettings):
     STRIPE_PUBLISHABLE_KEY: Optional[str] = None
     
     # Akash
-    AKASH_NETWORK: str = "sandbox"  # sandbox, mainnet
+    AKASH_NETWORK: str = "mainnet"  # sandbox, mainnet
     AKASH_KEYRING_BACKEND: str = "test"  # test, file, os
     AKASH_WALLET_KEY: Optional[str] = None
     

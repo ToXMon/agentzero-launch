@@ -343,32 +343,32 @@ class TemplateSelector:
     # All images use explicit version tags for reproducibility
     TEMPLATES = {
         AgentType.CHATBOT: {
-            "image": "ghcr.io/agent-zero/chatbot:1.0.0",
-            "fallback_images": ["ghcr.io/agent-zero/chatbot:v1.0.0", "ghcr.io/agent-zero/framework:1.0.0"],
+            "image": "agent0ai/agent-zero:v0.9.7",
+            "fallback_images": ["agent0ai/agent-zero:development", "agent0ai/agent-zero:v0.9.6"],
             "port": 8000,
             "default_capabilities": ["api_integration", "llm"],
         },
         AgentType.WEB_SCRAPER: {
-            "image": "ghcr.io/agent-zero/scraper:1.0.0",
-            "fallback_images": ["ghcr.io/agent-zero/scraper:v1.0.0", "ghcr.io/agent-zero/framework:1.0.0"],
+            "image": "agent0ai/agent-zero:v0.9.7",
+            "fallback_images": ["agent0ai/agent-zero:development", "agent0ai/agent-zero:v0.9.6"],
             "port": 8000,
             "default_capabilities": ["web_scraping", "headless_browser"],
         },
         AgentType.DATA_ANALYZER: {
-            "image": "ghcr.io/agent-zero/analyzer:1.0.0",
-            "fallback_images": ["ghcr.io/agent-zero/analyzer:v1.0.0", "ghcr.io/agent-zero/framework:1.0.0"],
+            "image": "agent0ai/agent-zero:v0.9.7",
+            "fallback_images": ["agent0ai/agent-zero:development", "agent0ai/agent-zero:v0.9.6"],
             "port": 8000,
             "default_capabilities": ["database", "file_processing"],
         },
         AgentType.RAG_AGENT: {
-            "image": "ghcr.io/agent-zero/rag:1.0.0",
-            "fallback_images": ["ghcr.io/agent-zero/rag:v1.0.0", "ghcr.io/agent-zero/framework:1.0.0"],
+            "image": "agent0ai/agent-zero:v0.9.7",
+            "fallback_images": ["agent0ai/agent-zero:development", "agent0ai/agent-zero:v0.9.6"],
             "port": 8000,
             "default_capabilities": ["knowledge_base", "llm", "vector_db"],
         },
         AgentType.CUSTOM: {
-            "image": "ghcr.io/agent-zero/framework:1.0.0",
-            "fallback_images": ["ghcr.io/agent-zero/framework:v1.0.0"],
+            "image": "agent0ai/agent-zero:v0.9.7",
+            "fallback_images": ["agent0ai/agent-zero:development", "agent0ai/agent-zero:v0.9.6"],
             "port": 8000,
             "default_capabilities": [],
         },

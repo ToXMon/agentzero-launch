@@ -1,0 +1,57 @@
+version: '2.0'
+services:
+  agent-zero:
+    image: agent0ai/agent-zero:v0.9.7
+    command:
+    - /app/start
+    - --config
+    - /.agent-zero/config.json
+    expose:
+    - port: 8000
+      as: 80
+      to:
+        global: true
+    env:
+    - AGENT_ID=support-bot
+    - AGENT_TYPE=chatbot
+    - CAPABILITIES=api_integration
+    - LOG_LEVEL=info
+    resources:
+      cpu:
+        units: 1.0
+      memory:
+        size: 2Gi
+      storage:
+        size: 10Gi
+    params:
+      health:
+        test:
+          http:
+            url: http://localhost:8000/health
+            headers:
+              Content-Type: application/json
+        interval: 30s
+        timeout: 10s
+        failure_threshold: 3
+        success_threshold: 1
+profiles:
+  compute:
+    agent-zero-profile:
+      resources:
+        cpu:
+          units: 1.0
+        memory:
+          size: 2Gi
+        storage:
+          size: 10Gi
+  placement:
+    akash:
+      pricing:
+        agent-zero-profile:
+          denom: uakt
+          amount: 3000
+deployment:
+  agent-zero:
+    akash:
+      profile: agent-zero-profile
+      count: 1
