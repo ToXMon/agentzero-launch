@@ -26,6 +26,7 @@ build/
 logs/
 .git/
 
-.env
+.env*
+!.env.example
 dist
 target/
