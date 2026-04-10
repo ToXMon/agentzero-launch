@@ -91,3 +91,25 @@ The frontend will run on http://localhost:3000
 ## License
 
 MIT License
+
+## Architecture
+
+```
+User → Next.js Frontend (:3000) → Dashboard
+  ↓
+FastAPI Backend (:8000) → SDL Generator → Akash Network
+  ↓
+PostgreSQL + Redis → State Management
+  ↓
+Stripe → Billing → Deployed Agent on Akash
+```
+
+Core modules: `backend/app/api/` (REST endpoints), `backend/app/services/` (SDL generation + deployment), `frontend/src/app/` (pages).
+
+## Contributing
+
+1. Fork the repo
+2. Create a feature branch: `git checkout -b feature/my-feature`
+3. Commit: `git commit -m "feat: description"`
+4. Push: `git push origin feature/my-feature`
+5. Open a Pull Request
